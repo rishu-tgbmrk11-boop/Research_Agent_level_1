@@ -1,5 +1,7 @@
 # Research Agent 🤖
 
+[![Live demo](https://img.shields.io/badge/Live%20demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://researchagentlevel1.streamlit.app/)
+
 A research assistant built on the **planning pattern**: it breaks a question into sub-questions, searches the web for each one, and writes a structured answer with source URLs.
 
 ## How it works
