@@ -1,10 +1,35 @@
-# Research Agent 🤖
+<div align="center">
 
-[![Live demo](https://img.shields.io/badge/Live%20demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://researchagentlevel1.streamlit.app/)
+# 🔎 Research Agent
+
+**Ask a question, get a web-researched answer with its sources**
+
+<a href="https://researchagentlevel1.streamlit.app/"><img src="https://img.shields.io/badge/live%20demo-open-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="live demo: open"/></a>
+<img src="https://img.shields.io/badge/model-gpt--oss--120b%20on%20Groq-F55036?style=flat-square" alt="model: gpt-oss-120b on Groq"/>
+<img src="https://img.shields.io/badge/search-Tavily-0EA5E9?style=flat-square" alt="search: Tavily"/>
+<img src="https://img.shields.io/badge/pattern-planning-8B5CF6?style=flat-square" alt="pattern: planning"/>
+
+</div>
+
+[![Research Agent explaining conformal prediction](docs/images/demo.png)](https://researchagentlevel1.streamlit.app/)
+
+<div align="center"><sub>Real answer from the live app. The demo sleeps when idle: if you see "Zzzz", press the wake-up button.</sub></div>
 
 A research assistant built on the **planning pattern**: it breaks a question into sub-questions, searches the web for each one, and writes a structured answer with source URLs.
 
 ## How it works
+
+```mermaid
+flowchart LR
+    Q([Question]) --> P[Plan<br/>sub-questions]
+    P --> S[web_search<br/>Tavily]
+    S --> D{Enough<br/>evidence?}
+    D -->|no, under 5 turns| S
+    D -->|yes| W[Write report]
+    D -->|nothing found twice| K[Answer from own knowledge<br/>and say so]
+    W --> R([Report with links])
+    K --> R
+```
 
 1. **Plan:** the system prompt makes the model split the question into researchable sub-questions.
 2. **Search:** for each one it calls `web_search` (Tavily API, top 2 results with URLs).
