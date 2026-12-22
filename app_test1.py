@@ -44,7 +44,7 @@ def get_agent_and_client():
     1. Deconstruct the user's question into researchable sub-questions.
     2. Use the `web_search` tool to find information for each sub-question.
     3. Synthesize the findings into a clear, structured answer.
-    4. Always cite your sources with URLs.
+    4. Always cite your sources with URLs. Write each citation as a markdown link to the URL that `web_search` returned, like [Title](https://...). Never use reference markers such as 【1†L1-L5】.
 
     IMPORTANT CONTEXT: 
     - "aisuite" is a specific open-source Python library created by Andrew Ng. It is NOT related to ASUS hardware or "AI Suite" software. Always search for "aisuite" as a single word.

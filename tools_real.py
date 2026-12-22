@@ -36,9 +36,11 @@ def web_search(query: str) -> str:
         # Format the results into a clean string for the LLM
         results = data.get("results", [])
         if not results:
-            return f"No web results found for '{query}'."
+            return f"No specific results found for '{query}'."
         
         formatted = []
+        if data.get("answer"):
+            formatted.append(f"Direct Answer: {data['answer']}\n")
         for i, r in enumerate(results, 1):
             formatted.append(
                 f"[{i}] {r.get('title', 'Untitled')}\n"
